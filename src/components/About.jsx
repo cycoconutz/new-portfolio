@@ -1,10 +1,13 @@
 import { Fragment, useRef } from "react";
+import { Link } from "react-router-dom";
+import { useSignalSweep } from "../motion/SignalSweep";
 import { gsap, ScrollTrigger, useGSAP, MOTION } from "../motion/gsap";
 import SkillModule from "./SkillModule";
 import { skillGroups, alsoSkills } from "../data";
 
 export default function About({ selected, onToggle, onClear, status, onGoToProject, linkedinUrl, resumeHref, onOpenResume }) {
   const sectionRef = useRef(null);
+  const { sweep } = useSignalSweep();
 
   // Skill modules stagger in as they enter; each jack "seats" once (press plus LED blink).
   // Only GSAP inline transform/opacity, cleared at the end, so React classes stay untouched.
@@ -84,7 +87,7 @@ export default function About({ selected, onToggle, onClear, status, onGoToProje
             , read my{" "}
             <a href={resumeHref} target="_blank" rel="noopener noreferrer" onClick={onOpenResume}>résumé</a>
             , or browse the full{" "}
-            <a href="https://cycoconutz.github.io/portfolio-tabs/" target="_blank" rel="noopener noreferrer">project catalog</a>.
+            <Link to="/work" onClick={sweep}>work catalog</Link>.
           </p>
         </div>
         <div className="skills-side reveal" id="skills" role="group" aria-label="Skills" aria-describedby="patch-hint">
