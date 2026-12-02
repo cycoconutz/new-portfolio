@@ -1,7 +1,10 @@
+import { Link } from "react-router-dom";
 import { projects, techSkill } from "../data";
+import { useSignalSweep } from "../motion/SignalSweep";
 
 export default function Projects({ selected, onToggle }) {
   const any = selected.size > 0;
+  const { sweep } = useSignalSweep();
   return (
     <section id="projects">
       <h2 className="sec-title reveal">selected_projects</h2>
@@ -57,14 +60,9 @@ export default function Projects({ selected, onToggle }) {
       })}
 
       <div className="catalog-cta reveal">
-        <a
-          href="https://cycoconutz.github.io/portfolio-tabs/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="catalog-btn"
-        >
-          view the full project catalog <span className="catalog-arrow">&#8594;</span>
-        </a>
+        <Link to="/work" className="catalog-btn" onClick={sweep}>
+          view all work <span className="catalog-arrow">&#8594;</span>
+        </Link>
       </div>
     </section>
   );

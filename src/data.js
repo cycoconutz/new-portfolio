@@ -1,47 +1,22 @@
-export const projects = [
-  {
-    id: "lulla",
-    num: "01",
-    title: "Lulla",
-    tag: "featured",
-    desc: "A calm, local-first family tracker: one-tap feeding, sleep, diaper and routine logs with a live timer, milestones, and optional account-based family sync across devices. Free, no ads.",
-    tech: ["TypeScript", "React", "Vite", "PWA", "Neon"],
-    // Verified: package.json (react-router-dom, tailwindcss, zustand, recharts, vitest, @testing-library/react, dexie).
-    skills: ["typescript", "react", "react-router", "vite", "tailwind", "zustand", "recharts", "pwa", "indexeddb", "postgresql", "sql", "vitest", "rtl", "html-css"],
-    live: "https://lulla.dev/landing/",
-    repo: "https://github.com/cycoconutz/lulla",
-  },
-  {
-    id: "deadwax",
-    num: "02",
-    title: "Deadwax",
-    tag: "featured",
-    desc: "A full-stack vinyl marketplace with a checkout that cannot oversell: race-safe stock claims, Stripe payments with idempotency keys, replay-safe signed webhooks, and a transactional outbox. Plus full-text catalog search, seller fulfillment dashboards, and an admin back office.",
-    proof: [
-      ["1 of 20", "concurrent checkouts win the last copy"],
-      ["0", "duplicate charges or rows"],
-      ["p95 5 ms", "at 50 rps in a local load test"],
-    ],
-    tech: ["TypeScript", "React", "Fastify", "PostgreSQL", "Drizzle ORM", "Stripe", "OpenTelemetry", "Vitest"],
-    // Skill ids this project uses (Node.js is verified: Fastify on Node 22, but not a visible chip).
-    // Verified: client/package.json (react-router-dom, @tanstack/react-query, vite), server/package.json (zod, vitest).
-    skills: ["typescript", "react", "react-router", "tanstack-query", "vite", "nodejs", "fastify", "zod", "postgresql", "sql", "drizzle-orm", "stripe", "opentelemetry", "vitest", "html-css"],
-    live: "https://deadwax-exee.onrender.com/",
-    repo: "https://github.com/cycoconutz/deadwax",
-  },
-  {
-    id: "ironlog",
-    num: "03",
-    title: "IronLog",
-    tag: "project",
-    desc: "A full-stack strength-training log: record sessions set by set, then see weekly volume, muscle-group splits, streaks, and estimated-1RM personal records. A Spring Boot API and a React SPA ship as a single Docker image over PostgreSQL.",
-    tech: ["Java 21", "Spring Boot", "Spring Security", "JPA", "PostgreSQL", "React", "TypeScript", "Vite", "Docker"],
-    // Verified: frontend/package.json (react-router-dom, recharts). e2e/ uses a CDP runner, not Playwright.
-    skills: ["java-spring-boot", "spring-security", "jpa", "postgresql", "sql", "react", "react-router", "recharts", "typescript", "vite", "docker", "html-css"],
-    live: "https://ironlog-llgm.onrender.com/",
-    repo: "https://github.com/cycoconutz/ironlog",
-  },
-];
+import { featuredWorks } from './catalog/data/projects';
+
+// Featured work comes from the Catalog, the single source of truth. The strip
+// keeps its own presentation fields (num, tag, desc, proof, tech, skills) on
+// each Catalog entry, so there is no second list to drift.
+const linkFor = (work, kind) => work.links.find((link) => link.kind === kind)?.href;
+
+export const projects = featuredWorks.map((work) => ({
+  id: work.slug,
+  num: work.home.num,
+  title: work.name,
+  tag: work.home.tag,
+  desc: work.home.desc,
+  proof: work.home.proof,
+  tech: work.home.tech,
+  skills: work.home.skills,
+  live: linkFor(work, 'live'),
+  repo: linkFor(work, 'repo'),
+}));
 
 // Visible tech chip text to skill id, so a chip can toggle its skill.
 export const techSkill = {

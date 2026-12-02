@@ -293,6 +293,12 @@ footer { border-top: 1px solid var(--line); }
   .foot { flex-direction: column; gap: 0.6rem; }
 }
 
+@media (max-width: 430px) {
+  /* Six nav items share one row on a phone. */
+  .nav-links { gap: 0.2rem 0.68rem; }
+  .nav-links a { font-size: 0.75rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .ribbon .scan, .brand .led, .mon-led { animation: none; }
@@ -302,6 +308,26 @@ footer { border-top: 1px solid var(--line); }
 }
 
 .patch-clear[disabled] { visibility: hidden; }
+
+/* Signal sweep: the cable and cover from the home page into /work. */
+.sweep { position: fixed; inset: 0; z-index: 100; visibility: hidden; pointer-events: none; }
+.sweep[data-active="true"] { visibility: visible; }
+.sweep[data-cover="true"] { pointer-events: all; }
+.sweep-wire { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sweep-wire path { fill: none; stroke: var(--cable); stroke-width: 2.5; stroke-linecap: round; }
+
+/* Phone screens are narrower, so the cable needs a touch more weight. */
+@media (max-width: 600px) {
+  .sweep-wire path { stroke-width: 3.5; }
+}
+.sweep-fill { position: absolute; inset: 0; background: var(--pane); }
+.sweep-fill::before {
+  content: ''; position: absolute; inset: 0; opacity: 0.6;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
 
 @media (forced-colors: active) {
   .swap.on .swap-real { color: CanvasText; }

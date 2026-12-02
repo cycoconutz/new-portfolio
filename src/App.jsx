@@ -10,13 +10,8 @@ import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import ResumeModal from "./components/ResumeModal";
+import { EMAIL, RESUME_HREF } from "./site";
 
-// RESUME_VERSION is bumped by hand whenever public/resume.pdf is replaced.
-// The ?v= query busts the CDN/browser cache so recruiters always
-// get the current file even though the path stays stable.
-const RESUME_VERSION = "1.4.7";
-const RESUME_HREF = `${import.meta.env.BASE_URL}resume.pdf?v=${RESUME_VERSION}`;
-const EMAIL = "johndyates@gmail.com";
 const LINKEDIN_URL = "https://www.linkedin.com/in/john-d-yates/";
 function useCopyEmail() {
   const [copied, setCopied] = useState(false);

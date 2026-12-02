@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { ScrollTrigger, useGSAP } from "../motion/gsap";
+import { useSignalSweep } from "../motion/SignalSweep";
 
 const ITEMS = ["about", "skills", "experience", "projects", "contact"];
+const NAV = ["about", "skills", "experience", "projects", "work", "contact"];
 
 export default function Nav() {
   const [active, setActive] = useState(null);
+  const { sweep } = useSignalSweep();
   const headerRef = useRef(null);
   const navRef = useRef(null);
   const indRef = useRef(null);
@@ -90,13 +94,19 @@ export default function Nav() {
             <span className="led" /> JOHN YATES
           </a>
           <ul className="nav-links">
-            {ITEMS.map((item) => (
-              <li key={item}>
-                <a href={`#${item}`} aria-current={active === item ? "true" : undefined}>
-                  {item}
-                </a>
-              </li>
-            ))}
+            {NAV.map((item) =>
+              item === "work" ? (
+                <li key={item}>
+                  <Link to="/work" onClick={sweep}>work</Link>
+                </li>
+              ) : (
+                <li key={item}>
+                  <a href={`#${item}`} aria-current={active === item ? "true" : undefined}>
+                    {item}
+                  </a>
+                </li>
+              )
+            )}
           </ul>
           <span className="nav-ind" ref={indRef} aria-hidden="true" />
         </nav>
