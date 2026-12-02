@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Redirecting</title>
+    <script>
+      // GitHub Pages serves this file for any path that is not a real file.
+      // Hand the deep link back to the app at the root, where the router takes
+      // over, so /work/lulla survives a refresh.
+      (function () {
+        var path = window.location.pathname + window.location.search + window.location.hash;
+        window.location.replace("/?redirect=" + encodeURIComponent(path));
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to <a href="/">johndyates.com</a>.</p>
+  </body>
+</html>

@@ -5,6 +5,28 @@
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#23262b" />
+    <script>
+      // public/404.html sends deep links here as /?redirect=/work/lulla.
+      // Put the real path back before the router reads the location.
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var redirect = params.get("redirect");
+        // Accept only a single leading slash: "//evil.com" or "/\evil.com"
+        // would otherwise be read by the browser as another origin.
+        if (
+          redirect &&
+          redirect.charAt(0) === "/" &&
+          redirect.charAt(1) !== "/" &&
+          redirect.charAt(1) !== "\\"
+        ) {
+          try {
+            window.history.replaceState(null, "", redirect);
+          } catch (error) {
+            /* leave the URL alone and let the router render the home page */
+          }
+        }
+      })();
+    </script>
     <meta
       name="description"
       content="John Yates, full-stack engineer in Lafayette, LA. I build fast, modern web applications from front to back: React interfaces, solid APIs, and the data layer in between."
@@ -32,8 +54,8 @@
       rel="stylesheet"
     />
     <title>John Yates - Full-Stack Engineer</title>
-    <script type="module" crossorigin src="/assets/index-BcBc5dpn.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CjqIxaDA.css">
+    <script type="module" crossorigin src="/assets/index-BkXraP-p.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-D4m4G9Ww.css">
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
