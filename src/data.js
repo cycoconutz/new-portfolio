@@ -112,7 +112,7 @@ export const experience = [
     bullets: [
       "Shipped Node and Express APIs over MySQL and MongoDB on AWS; migrated REST to GraphQL with Apollo.",
       "Shipped 10 POS integrations including Tekmetric, plus React UIs for inventory and scheduling.",
-      "Built 200 customer sites a year on an in-house CMS and raised Lighthouse scores 10 to 15 points.",
+      "Built 200 customer sites a year on an in-house CMS and lifted mobile Lighthouse scores from the 50s to the high 90s.",
       "Owned features end to end for software used by thousands of people daily, from Figma to production.",
       "Reviewed code on a 32-person team, and wrote the onboarding and training docs new hires use.",
       "Wrote Jest tests, monitored production in Datadog, and traced bugs to root cause rather than symptoms.",

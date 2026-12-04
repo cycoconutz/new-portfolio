@@ -3,6 +3,6 @@
 // RESUME_VERSION is bumped by hand whenever public/resume.pdf is replaced.
 // The ?v= query busts the CDN/browser cache so recruiters always
 // get the current file even though the path stays stable.
-export const RESUME_VERSION = "1.4.7";
+export const RESUME_VERSION = "1.5.0";
 export const RESUME_HREF = `${import.meta.env.BASE_URL}resume.pdf?v=${RESUME_VERSION}`;
 export const EMAIL = "johndyates@gmail.com";
