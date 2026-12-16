@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MOTION } from "../motion/gsap";
 import { projects } from "../data";
 
@@ -12,6 +12,7 @@ const TARGETS = [
 ];
 
 const liveUrl = (id) => projects.find((p) => p.id === id).live;
+const PREVIEWS = TARGETS.map((t) => ({ id: t.id, name: t.name, href: liveUrl(t.id) }));
 
 const EVERY_MS = 15000;
 const TIMEOUT_MS = 60000;
@@ -38,7 +39,11 @@ export default function SignalMonitor() {
   const [live, setLive] = useState(true);
   const [beat, setBeat] = useState(0);
   const [readout, setReadout] = useState(null);
+  const [previewsOpen, setPreviewsOpen] = useState(false);
+  const [previewsMounted, setPreviewsMounted] = useState(false);
   const boxRef = useRef(null);
+  const drawerRef = useRef(null);
+  const closeTimer = useRef(0);
   const canvasRef = useRef(null);
   const samples = useRef(Object.fromEntries(TARGETS.map((t) => [t.id, []])));
   const hover = useRef(null); // { lane, x, now }
@@ -280,6 +285,34 @@ export default function SignalMonitor() {
   }, []);
 
   const summary = TARGETS.map((t) => `${t.name} ${describe(status[t.id]).replace(" ·", ",")}`).join(". ");
+  // Previews mount on first open and unmount after the close transition, so the
+  // home page does not fetch the three sites up front or keep them loaded.
+  const togglePreviews = () => {
+    clearTimeout(closeTimer.current);
+    if (previewsOpen) {
+      setPreviewsOpen(false);
+      closeTimer.current = window.setTimeout(() => setPreviewsMounted(false), 500);
+    } else {
+      setPreviewsMounted(true);
+      setPreviewsOpen(true);
+    }
+  };
+
+  // Render each site at 1280x800 and scale it to the card width.
+  useLayoutEffect(() => {
+    const drawer = drawerRef.current;
+    if (!drawer || !previewsMounted) return undefined;
+    const frames = Array.from(drawer.querySelectorAll(".mon-frame"));
+    const fit = (el) => el.style.setProperty("--s", String(el.clientWidth / 1280));
+    frames.forEach(fit);
+    const ro = new ResizeObserver((entries) => {
+      entries.forEach((entry) => fit(entry.target));
+    });
+    frames.forEach((el) => ro.observe(el));
+    return () => ro.disconnect();
+  }, [previewsMounted]);
+
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
 
   return (
     <div className="monitor" ref={boxRef}>
@@ -310,6 +343,55 @@ export default function SignalMonitor() {
             </span>
           </div>
         ))}
+      </div>
+      <button
+        type="button"
+        className="mon-toggle"
+        aria-expanded={previewsOpen}
+        aria-controls="mon-previews"
+        aria-label={previewsOpen ? "Hide live site previews" : "Show live site previews"}
+        title={previewsOpen ? "Hide live site previews" : "Show live site previews"}
+        onClick={togglePreviews}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </button>
+      <div
+        id="mon-previews"
+        ref={drawerRef}
+        className={`mon-drawer${previewsOpen ? " open" : ""}`}
+        aria-hidden={!previewsOpen}
+        inert={!previewsOpen}
+      >
+        <div className="mon-drawer-in">
+          <div className="mon-prevs">
+            {previewsMounted &&
+              PREVIEWS.map((p) => (
+                <div className="mon-prev" key={p.id}>
+                  <a
+                    className="mon-prev-name"
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={`Open ${p.name} (new tab)`}
+                    tabIndex={previewsOpen ? 0 : -1}
+                  >
+                    {p.name}
+                    <span className="mon-prev-out" aria-hidden="true">↗</span>
+                  </a>
+                  <div className="mon-frame">
+                    <iframe
+                      src={p.href}
+                      title={`${p.name} live site`}
+                      loading="lazy"
+                      tabIndex={previewsOpen ? 0 : -1}
+                    />
+                  </div>
+                </div>
+              ))}
+          </div>
+        </div>
       </div>
     </div>
   );

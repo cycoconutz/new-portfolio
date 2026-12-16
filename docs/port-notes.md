@@ -142,6 +142,23 @@ including contiguous ports, no horizontal scroll at 360, one mobile column, no
 console errors, the home nav sweep reaching `/work`, a tile click running its
 own wipe, and Lulla's page keeping its theme and spine.
 
+## Signal monitor live previews
+
+`SignalMonitor` now ends with a chevron button (`.mon-toggle`, aria-expanded)
+that opens a slide-down tray inside the hero panel with three live iframes of
+the monitor's sites (Deadwax, IronLog, Lulla, links from the Catalog data).
+The tray uses a `grid-template-rows` transition; the arrow rotates to point
+up and clicking it closes the tray again. Iframes mount only on the first
+open, render at 1280x800 and a ResizeObserver scales each iframe to its 16:10
+card, in a three-across row (stacked under 600px). After the close
+transition the iframes unmount. Reduced motion turns the transitions off.
+
+Deadwax and IronLog previously sent `X-Frame-Options: SAMEORIGIN`, so their
+apps now allow framing from `https://www.johndyates.com` (and the apex) with a
+CSP `frame-ancestors` rule instead (`deadwax/server/src/app.ts`,
+`ironlog/backend/.../SecurityConfig.java`). Both have a test asserting the
+header. Lulla had no frame restriction.
+
 ## Still to do
 
 - The signal-sweep transition from the home strip into `/work` (separate task).
