@@ -178,10 +178,14 @@ section { padding: 5rem 0; border-top: 1px solid var(--line); }
 
 /* Nav jumps: use most of the section's top padding so the title lands near the header */
 #about, #experience, #projects, #contact { scroll-margin-top: -3rem; }
+#projects .sec-title { color: #f5f7fa; text-shadow: 0 0 24px rgba(240,160,32,0.16); }
 
 /* About */
 .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; column-gap: 3.5rem; row-gap: 0; align-items: start; }
-.skills-below { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.1rem; }
+/* Match the right track to the top right column (1 unit of 2.1, minus the 3.5rem gap)
+   so the three right-side modules share one width and align with LANGUAGES / FRONTEND.
+   The backend box fills the rest, keeping the 1.1rem gutter beside it. */
+.skills-below { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) calc((100% - 3.5rem) / 2.1); column-gap: 1.1rem; }
 .skills-below .also { grid-column: 1 / -1; }
 .about-text { font-size: 0.95rem; line-height: 1.85; color: #aeb4bb; }
 .about-text p + p { margin-top: 1.3rem; }
@@ -206,12 +210,13 @@ section { padding: 5rem 0; border-top: 1px solid var(--line); }
 /* Signal routing / projects */
 .route { scroll-margin-top: 1.25rem; position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem; align-items: baseline; padding: 1.6rem 0; border-bottom: 1px solid rgba(201,204,209,0.1); }
 .route .port { font-family: var(--mono); font-size: 0.72rem; color: var(--cableText); }
-.route .nm { font-size: 1.3rem; font-weight: 600; color: var(--alu); text-decoration: none; transition: color .2s; }
+.route .nm { font-size: 1.3rem; font-weight: 700; color: #f7f9fb; text-decoration: none; text-shadow: 0 0 18px rgba(255,255,255,0.12); transition: color .2s; }
 .route .nm:hover { color: var(--led); }
 .route .tag { display: table; margin: 0.45rem 0 0; font-family: var(--mono); font-size: 0.6rem; color: var(--led); border: 1px solid rgba(240,160,32,0.4); border-radius: 4px; padding: 0.12rem 0.45rem; text-transform: uppercase; letter-spacing: 0.06em; }
-.route .ds { margin-top: 0.5rem; font-size: 0.92rem; color: #9aa1a9; max-width: 50ch; line-height: 1.8; }
-.route .tech { display: flex; flex-wrap: wrap; gap: 0.5rem 0.2rem; margin-top: 0.8rem; list-style: none; }
-.route .tech li { position: relative; padding-left: 0.75rem; font-family: var(--mono); font-size: 0.66rem; color: var(--faint); transition: color .3s; }
+.route .ds { margin-top: 0.5rem; font-size: 0.92rem; color: #c3c9d1; max-width: 50ch; line-height: 1.8; }
+/* Pull the list into the gutter so tech labels line up flush with the project text. */
+.route .tech { display: flex; flex-wrap: wrap; gap: 0.5rem 0.2rem; margin-top: 0.8rem; margin-left: -0.75rem; list-style: none; }
+.route .tech li { position: relative; padding-left: 0.75rem; font-family: var(--mono); font-size: 0.66rem; color: #aeb5bd; transition: color .3s; }
 .route .tech button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; border-radius: 3px; }
 .route .tech button:hover { color: var(--alu); }
 .route .tech li.lit, .route .tech li.lit button { color: var(--led); }
@@ -226,6 +231,22 @@ section { padding: 5rem 0; border-top: 1px solid var(--line); }
 .route .links { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end; }
 .route .links a { font-family: var(--mono); font-size: 0.72rem; color: var(--mut); text-decoration: none; transition: color .2s; }
 .route .links a:hover { color: var(--led); }
+/* Open acts as the row's CTA and lights up while the project sits in the reading band. */
+.route .links .open-link {
+  padding: 0.32rem 0.7rem;
+  border: 1px solid rgba(201,204,209,0.28);
+  border-radius: 5px;
+  color: var(--alu);
+  transition: color .25s, border-color .25s, background-color .25s, box-shadow .25s, transform .25s;
+}
+.route .links .open-link:hover { color: var(--led); border-color: var(--led); }
+.route.in-view .links .open-link {
+  color: #1a1d21;
+  background: var(--led);
+  border-color: var(--led);
+  box-shadow: 0 0 18px rgba(240,160,32,0.38);
+  transform: translateY(-1px);
+}
 .catalog-cta { display: flex; justify-content: center; margin-top: 3rem; }
 .catalog-btn {
   display: inline-flex; align-items: center; gap: 0.6rem;

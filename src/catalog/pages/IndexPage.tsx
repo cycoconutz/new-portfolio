@@ -63,7 +63,7 @@ export function IndexPage() {
                 <span className="tile-screw tr" aria-hidden="true" />
 
                 <span className="tile-top">
-                  <span className="tile-port">OUT {display}</span>
+                  <span className="tile-port">{display}</span>
                   <span className="tile-led" aria-hidden="true" />
                   <span className={`tile-tag${work.featured ? ' is-featured' : ''}`}>
                     {work.featured ? 'featured' : work.tag}

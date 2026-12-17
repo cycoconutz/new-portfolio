@@ -870,6 +870,7 @@
   flex-wrap: wrap;
   gap: 0.35rem 1rem;
   margin-top: 0.15rem;
+  margin-left: -0.8rem;
 }
 
 .catalog .catalog-index .tile-tech li {

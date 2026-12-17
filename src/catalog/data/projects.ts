@@ -88,11 +88,6 @@ export const publicWorks: Work[] = [
       num: '02',
       tag: 'featured',
       desc: 'A full-stack vinyl marketplace with a checkout that cannot oversell: race-safe stock claims, Stripe payments with idempotency keys, replay-safe signed webhooks, and a transactional outbox. Plus full-text catalog search, seller fulfillment dashboards, and an admin back office.',
-      proof: [
-        ['1 of 20', 'concurrent checkouts win the last copy'],
-        ['0', 'duplicate charges or rows'],
-        ['p95 5 ms', 'at 50 rps in a local load test'],
-      ],
       tech: ['TypeScript', 'React', 'Fastify', 'PostgreSQL', 'Drizzle ORM', 'Stripe', 'OpenTelemetry', 'Vitest'],
       skills: ['typescript', 'react', 'react-router', 'tanstack-query', 'vite', 'nodejs', 'fastify', 'zod', 'postgresql', 'sql', 'drizzle-orm', 'stripe', 'opentelemetry', 'vitest', 'html-css'],
     },
