@@ -56,19 +56,22 @@ export const skillGroups = [
       { id: "react-router", name: "React Router" },
       { id: "tailwind", name: "Tailwind CSS" },
       { id: "pwa", name: "PWA" },
+      { id: "nextjs", name: "Next.js" },
+      { id: "svelte", name: "Svelte" },
+      { id: "sveltekit", name: "SvelteKit" },
     ],
   },
   {
     cat: "BACKEND",
     items: [
       { id: "nodejs", name: "Node.js", aliases: ["node"] },
+      { id: "csharp-dotnet", name: ".NET", aliases: ["C#"] },
       { id: "express", name: "Express" },
       { id: "fastify", name: "Fastify" },
       { id: "graphql", name: "GraphQL" },
       { id: "postgresql", name: "PostgreSQL" },
       { id: "mysql", name: "MySQL" },
       { id: "mongodb", name: "MongoDB" },
-      { id: "drizzle-orm", name: "Drizzle ORM" },
     ],
   },
   {
@@ -77,15 +80,17 @@ export const skillGroups = [
       { id: "vitest", name: "Vitest" },
       { id: "jest", name: "Jest" },
       { id: "rtl", name: "React Testing Library" },
+      { id: "playwright", name: "Playwright" },
       { id: "github-actions", name: "GitHub Actions" },
       { id: "docker", name: "Docker" },
       { id: "aws", name: "AWS" },
+      { id: "datadog", name: "Datadog" },
     ],
   },
 ];
 
 export const alsoSkills = [
-  { id: "nextjs", name: "Next.js" },
+  { id: "drizzle-orm", name: "Drizzle ORM" },
   { id: "stripe", name: "Stripe" },
   { id: "opentelemetry", name: "OpenTelemetry" },
   { id: "zod", name: "Zod" },
@@ -94,13 +99,10 @@ export const alsoSkills = [
   { id: "tanstack-query", name: "TanStack Query" },
   { id: "recharts", name: "Recharts" },
   { id: "indexeddb", name: "IndexedDB" },
-  { id: "playwright", name: "Playwright" },
-  { id: "datadog", name: "Datadog" },
   { id: "figma", name: "Figma" },
   { id: "java-spring-boot", name: "Java / Spring Boot" },
   { id: "spring-security", name: "Spring Security" },
   { id: "jpa", name: "JPA" },
-  { id: "csharp-dotnet", name: "C# / .NET" },
 ];
 
 export const experience = [
