@@ -9,6 +9,7 @@ const TARGETS = [
   // readStatus: this endpoint allows cross-origin reads, so require a 2xx.
   { id: "ironlog", name: "IronLog", url: "https://ironlog-llgm.onrender.com/actuator/health", readStatus: true },
   { id: "lulla", name: "Lulla", url: "https://lulla.dev/" },
+  { id: "living-rules", name: "Living Rules", url: "https://living-rules.onrender.com/api/health" },
 ];
 
 const liveUrl = (id) => projects.find((p) => p.id === id).live;
@@ -286,7 +287,7 @@ export default function SignalMonitor() {
 
   const summary = TARGETS.map((t) => `${t.name} ${describe(status[t.id]).replace(" ·", ",")}`).join(". ");
   // Previews mount on first open and unmount after the close transition, so the
-  // home page does not fetch the three sites up front or keep them loaded.
+  // home page does not fetch the sites up front or keep them loaded.
   const togglePreviews = () => {
     clearTimeout(closeTimer.current);
     if (previewsOpen) {

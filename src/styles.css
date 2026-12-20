@@ -134,7 +134,7 @@ nav { position: relative; display: flex; justify-content: space-between; align-i
 .mon-drawer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.22,.61,.36,1); }
 .mon-drawer.open { grid-template-rows: 1fr; }
 .mon-drawer-in { min-height: 0; overflow: hidden; }
-.mon-prevs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem; padding-top: 0.65rem; }
+.mon-prevs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55rem; padding-top: 0.65rem; }
 .mon-prev { min-width: 0; }
 .mon-prev-name {
   display: flex; justify-content: space-between; align-items: center; gap: 0.3rem;
