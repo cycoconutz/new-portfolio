@@ -79,9 +79,11 @@ export default function Projects({ selected, onToggle }) {
               <a href={p.live} target="_blank" rel="noopener noreferrer" className="open-link">
                 open &#8599;
               </a>
-              <a href={p.repo} target="_blank" rel="noopener noreferrer">
-                source &#8599;
-              </a>
+              {p.repo ? (
+                <a href={p.repo} target="_blank" rel="noopener noreferrer">
+                  source &#8599;
+                </a>
+              ) : null}
             </div>
           </div>
         );

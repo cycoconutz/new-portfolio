@@ -7,6 +7,7 @@ import warpbayShot from '../assets/shots/warpbay.webp'
 import lullaShot from '../assets/shots/lulla.webp'
 import ironlogShot from '../assets/shots/ironlog.webp'
 import checklistShot from '../assets/shots/checklist.webp'
+import livingrulesShot from '../assets/shots/livingrules.webp'
 
 export interface WorkLink {
   label: string
@@ -162,6 +163,47 @@ export const publicWorks: Work[] = [
       desc: 'A full-stack strength-training log: record sessions set by set, then see weekly volume, muscle-group splits, streaks, and estimated-1RM personal records. A Spring Boot API and a React SPA ship as a single Docker image over PostgreSQL.',
       tech: ['Java 21', 'Spring Boot', 'Spring Security', 'JPA', 'PostgreSQL', 'React', 'TypeScript', 'Vite', 'Docker'],
       skills: ['java-spring-boot', 'spring-security', 'jpa', 'postgresql', 'sql', 'react', 'react-router', 'recharts', 'typescript', 'vite', 'docker', 'html-css'],
+    },
+  },
+  {
+    slug: 'living-rules',
+    index: '13',
+    featured: true,
+    name: 'Living Rules',
+    tag: 'Featured',
+    year: '2026',
+    role: 'Full-stack: design, retrieval, citation verification, deploy',
+    tagline: 'Cited rules Q&A where every sentence carries a verified source note.',
+    description:
+      'Living Rules answers board and card game rules questions only from passages it retrieved from official publisher rulebooks. Ten games and thirteen pinned editions are searchable through Postgres full-text search, with a strict pass followed by an IDF-weighted fallback rerank. Every answer sentence cites a numbered source note in the margin register, quotes are checked against the stored passage, and the edition, effective date, publisher attribution and official link sit beside the claim. When the passages do not cover a question, it says so. Model-drafted answers are optional, and provider failures or failed quote verification fall back to extractive citations.',
+    highlights: [
+      'Postgres full-text retrieval: strict websearch pass, then an OR fallback reranked by game-level IDF lexeme coverage over 150 candidates, with numeric lexemes zero-weighted, ordinal expansion and a one-chunk-per-source diversity cap',
+      'Verified citations: every sentence maps to integer source notes, rule-number and decimal citations are rejected, and quotes are checked against stored passage text',
+      'Fail-closed model path: cached verified answers, a persistent UTC daily request budget, per-IP rate limiting, and automatic extractive fallback on provider or verification failure',
+      'Rights-aware corpus: pinned sha256 sources, excerpt-only output with publisher attribution and official links, raw PDFs excluded from git and the Docker image, and a per-source takedown switch',
+      'Correction workflow: readers flag answers or submit corrections with evidence, reviewers accept or reject behind an admin token, and accepted rulings publish as community notes',
+      'Ships as one Docker image on Render with Neon Postgres (pooled app traffic, direct migrations) and optional Cloudflare Workers AI answers',
+    ],
+    proof: [
+      { value: '98.9%', label: 'recall@5 on the 100-question eval' },
+      { value: '92.2%', label: 'citation accuracy; 100% quotes verified' },
+      { value: '2,927', label: 'rule chunks indexed across 10 games' },
+      { value: '171', label: 'server tests, CI on every push' },
+    ],
+    tech: ['TypeScript', 'React', 'Vite', 'Fastify', 'PostgreSQL', 'Neon', 'Drizzle ORM', 'pgvector', 'Cloudflare Workers AI', 'Docker', 'Vitest'],
+    links: [
+      { label: 'Visit live demo', href: 'https://living-rules.onrender.com/', kind: 'live' },
+    ],
+    shot: livingrulesShot,
+    shotSize: [1280, 800],
+    theme: 'livingrules',
+    wipe: 'scanline',
+    home: {
+      num: '04',
+      tag: 'featured',
+      desc: 'A cited rules desk for ten board and card games: answers come only from retrieved rulebook passages, with verified quotes and publisher links in the margin. Postgres full-text retrieval, an eval-backed citation pipeline, and optional model answers that fail closed to extractive.',
+      tech: ['TypeScript', 'React', 'Fastify', 'PostgreSQL', 'Neon', 'Drizzle ORM', 'Docker'],
+      skills: ['typescript', 'react', 'vite', 'fastify', 'zod', 'postgresql', 'sql', 'drizzle-orm', 'docker', 'vitest', 'html-css'],
     },
   },
   {

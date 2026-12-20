@@ -297,6 +297,25 @@
 
 
 
+.catalog[data-theme='livingrules'], .catalog [data-theme='livingrules'] {
+  --bg: #f2f1ea;
+  --bg-2: #e8e6dc;
+  --fg: #131614;
+  --muted: #5e625e;
+  --accent: #1e4e79;
+  --accent-2: #a5302f;
+  --border: rgba(19, 22, 20, 0.22);
+  --card: #eceae0;
+  --radius: 0px;
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-body: 'Newsreader', Georgia, serif;
+  --font-mono: 'Public Sans', system-ui, sans-serif;
+  --display-transform: none;
+  --shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+
+
 .catalog *,
 .catalog *::before,
 .catalog *::after {
@@ -1591,6 +1610,13 @@
   font-weight: 800;
   font-style: italic;
   letter-spacing: -0.01em;
+}
+
+
+
+.catalog[data-theme='livingrules'] .project-name {
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 
