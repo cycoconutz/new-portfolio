@@ -226,7 +226,7 @@ section { padding: 5rem 0; border-top: 1px solid var(--line); }
 .route::before { content: ''; position: absolute; left: -1rem; top: 1.2rem; bottom: 1.2rem; width: 2px; background: var(--led); box-shadow: 0 0 12px var(--led); opacity: 0; transition: opacity .3s; }
 .route[data-state="lit"]::before { opacity: 1; }
 .route > * { transition: opacity .3s; }
-.route[data-state="dim"] > * { opacity: 0.6; }
+.route[data-state="dim"] > * { opacity: 0.85; }
 .route[data-state="dim"] > *:focus-within { opacity: 1; }
 .route .links { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end; }
 .route .links a { font-family: var(--mono); font-size: 0.72rem; color: var(--mut); text-decoration: none; transition: color .2s; }
